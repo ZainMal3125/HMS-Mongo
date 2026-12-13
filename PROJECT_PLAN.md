@@ -117,7 +117,7 @@ Frontend must only use existing backend endpoints; no backend changes
 - [x] 7.1 Schema/ERD diagram in docs/
 - [x] 7.2 Index performance results (explain before/after)
 - [x] 7.3 Aggregation and transaction write-up
-- [ ] 7.4 Replica set / sharding / CAP discussion
+- [x] 7.4 Replica set / sharding / CAP discussion
 - [ ] 7.5 Final README polish
 
 ### Deployment
@@ -176,3 +176,4 @@ Health check: http://localhost:PORT/api/health
 - Step 7.1 completed: created `docs/schema-design.md` with Mermaid `erDiagram` across all 8 collections and embedded sub-documents, per-collection field/index tables, ADB embed-vs-reference justifications (including price-snapshot and `$lookup`/relational trade-offs), `$jsonSchema` validation summary, and sanitized sample documents derived from real Mongoose models and `seedData.js`.
 - Step 7.2 completed: re-ran `npm run db:indexes` and `listIndexes()` against live Atlas (`2,249` docs, `39` indexes across 8 collections), and created `docs/index-performance-report.md` covering all 39 indexes, before/after `explain("executionStats")` benchmarks (`5.71x`–`457.0x` docs-examined reductions), ESR/selectivity/covered-query/partial-unique/text-weight/TTL explanations, and dataset/Atlas-latency limitations.
 - Step 7.3 completed: re-ran `npm run test:transaction` against live Atlas (`10 PASS, 0 FAIL`) and created `docs/aggregation-and-transactions.md` covering all 6 analytics pipelines (stage tables, trimmed pipelines, live Atlas samples, SQL equivalents, optimizations, `$lookup` vs. embedding trade-offs) and multi-document ACID dispensing transactions (ACID analysis, Mermaid sequence diagram, conditional `$inc` concurrency safety, replica-set & read/write concern defaults, live test results, and limitations).
+- Step 7.4 completed: inspected live Atlas replica-set metadata (`db.hello()`, `buildInfo`, `serverStatus`, `replSetGetStatus`, `db.stats()`) and created `docs/distributed-systems-discussion.md` covering replica-set architecture/oplog/elections/failover/read-preferences/w:majority+journaling + Mermaid diagram, sharding & shard-key analysis (`appointments`, `invoices`, `medicalRecords`, `patients`, unique partial index & cross-shard transaction/`$lookup` impacts, why HMS is unsharded at 2,249 docs), CAP/PACELC partition & hospital consistency trade-offs, 9 production readiness bullets, and future work.
