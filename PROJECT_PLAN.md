@@ -113,12 +113,12 @@ Frontend must only use existing backend endpoints; no backend changes
   - [x] 6.6a Patient Home (`/patient/home`), My Appointments (`/patient/appointments`), and Book Appointment (`/patient/book`)
   - [x] 6.6b Patient Invoices (`/patient/invoices`), My Medical Records (`/patient/records`), and chronological history timeline modal
 
-### Phase 7 - Docs & Report
+### Phase 7 - Docs & Report (Complete)
 - [x] 7.1 Schema/ERD diagram in docs/
 - [x] 7.2 Index performance results (explain before/after)
 - [x] 7.3 Aggregation and transaction write-up
 - [x] 7.4 Replica set / sharding / CAP discussion
-- [ ] 7.5 Final README polish
+- [x] 7.5 Final README polish
 
 ### Deployment
 - [x] D.1 Push code to GitHub (https://github.com/ZainMal3125/HMS-Mongo)
@@ -177,3 +177,4 @@ Health check: http://localhost:PORT/api/health
 - Step 7.2 completed: re-ran `npm run db:indexes` and `listIndexes()` against live Atlas (`2,249` docs, `39` indexes across 8 collections), and created `docs/index-performance-report.md` covering all 39 indexes, before/after `explain("executionStats")` benchmarks (`5.71x`–`457.0x` docs-examined reductions), ESR/selectivity/covered-query/partial-unique/text-weight/TTL explanations, and dataset/Atlas-latency limitations.
 - Step 7.3 completed: re-ran `npm run test:transaction` against live Atlas (`10 PASS, 0 FAIL`) and created `docs/aggregation-and-transactions.md` covering all 6 analytics pipelines (stage tables, trimmed pipelines, live Atlas samples, SQL equivalents, optimizations, `$lookup` vs. embedding trade-offs) and multi-document ACID dispensing transactions (ACID analysis, Mermaid sequence diagram, conditional `$inc` concurrency safety, replica-set & read/write concern defaults, live test results, and limitations).
 - Step 7.4 completed: inspected live Atlas replica-set metadata (`db.hello()`, `buildInfo`, `serverStatus`, `replSetGetStatus`, `db.stats()`) and created `docs/distributed-systems-discussion.md` covering replica-set architecture/oplog/elections/failover/read-preferences/w:majority+journaling + Mermaid diagram, sharding & shard-key analysis (`appointments`, `invoices`, `medicalRecords`, `patients`, unique partial index & cross-shard transaction/`$lookup` impacts, why HMS is unsharded at 2,249 docs), CAP/PACELC partition & hospital consistency trade-offs, 9 production readiness bullets, and future work.
+- Step 7.5 completed (Phase 7 complete): rewrote root `README.md` accurately from implemented backend/frontend/docs (live URLs, Mermaid architecture, role features, ADB concepts table, demo accounts, setup & verified npm scripts, API overview, folder tree, screenshots placeholders, `docs/` index, Vercel/Atlas deployment notes, limitations, license/author), created `docs/screenshots/.gitkeep`, deleted unused `frontend/src/pages/PlaceholderPage.jsx`, and verified `frontend` `npm run build` passes.
