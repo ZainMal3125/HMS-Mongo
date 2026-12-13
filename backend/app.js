@@ -15,12 +15,38 @@ const invoiceRoutes = require('./routes/invoiceRoutes');
 const medicineRoutes = require('./routes/medicineRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+const AppError = require('./utils/AppError');
 
 const app = express();
 
-// Security headers & CORS
+// Build allowed CORS origins from FRONTEND_URL (comma-separated) + local Vite dev server
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  ...(process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+]);
+
+// Security headers & CORS (Bearer JWT in Authorization header; credentials stay off)
 app.use(helmet());
-app.use(cors());
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+      if (allowedOrigins.has(normalizedOrigin)) {
+        return callback(null, true);
+      }
+
+      return callback(new AppError(`CORS policy: origin '${origin}' is not allowed.`, 403));
+    },
+    credentials: false,
+  })
+);
 
 // Parse JSON request bodies with a safe size limit
 app.use(express.json({ limit: '10kb' }));
