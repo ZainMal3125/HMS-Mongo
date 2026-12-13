@@ -123,7 +123,7 @@ Frontend must only use existing backend endpoints; no backend changes
 ### Deployment
 - [x] D.1 Push code to GitHub (https://github.com/ZainMal3125/HMS-Mongo)
 - [x] D.2 Backend ready for Vercel serverless
-- [ ] D.3 Deploy backend to Vercel
+- [x] D.3 Deploy backend to Vercel (https://hms-backend-jade-nu.vercel.app)
 - [ ] D.4 Deploy frontend to Vercel
 - [ ] D.5 Verify live logins
 
@@ -167,3 +167,4 @@ Health check: http://localhost:PORT/api/health
 - Step 6.6b completed (6.6 & Phase 6 complete): implemented `PatientInvoicesPage` (`/patient/invoices` with status filter, paginated own invoices, `StatusBadge`, `total`/`amountPaid`/`balance`, `GET /api/invoices/:id` detail modal with itemized medicines/consultation lines, totals, and "Please pay at the reception desk." note) and `PatientRecordsPage` (`/patient/records` newest-first own records via `GET /api/records`, `GET /api/records/:id` detail modal reusing `RecordClinicalDetails`, and chronological timeline reusing `PatientHistoryModal` via `GET /api/records/patient/:patientId/history` using `/api/auth/me` patient ID); wired patient routes and removed remaining `PlaceholderPage` usages in `src/App.jsx`; verified `npm run build` and live Vite proxy seeded patient `GET /api/invoices` and `GET /api/records` 200 responses.
 - Step D.1 completed: verified root `.gitignore` (ignoring `node_modules/`, `.env`, `.env.*`, `!.env.example`, `dist/`, `.vercel/`, `*.log`, `.DS_Store`), scanned tracked files for secrets, initialized git (`main`), and pushed project to GitHub (`https://github.com/ZainMal3125/HMS-Mongo`). 
 - Step D.2 completed: prepared backend and frontend for separate Vercel deployments (`backend/api/index.js` serverless handler, global cached Mongoose connection in `backend/config/db.js` with `bufferCommands: false` and `serverSelectionTimeoutMS: 5000`, `backend/vercel.json` rewrite & `maxDuration: 30`, `FRONTEND_URL` + `http://localhost:5173` CORS in `backend/app.js`, `VITE_API_URL || '/api'` in `frontend/src/api/client.js`, `frontend/vercel.json` SPA rewrite, and `.env.example` updates); verified `node -c`, `npm run build`, and local `GET /api/health` 200.
+- Step D.3 completed: verified live Vercel backend (`https://hms-backend-jade-nu.vercel.app`) against MongoDB Atlas (`GET /api/health` 200 connected, `POST /api/auth/login` 200, and authenticated `GET /api/departments` 200 returning 9 departments).
