@@ -125,7 +125,10 @@ Frontend must only use existing backend endpoints; no backend changes
 - [x] D.2 Backend ready for Vercel serverless
 - [x] D.3 Deploy backend to Vercel (https://hms-backend-jade-nu.vercel.app)
 - [x] D.4 Deploy frontend to Vercel (https://hms-frontend-ashen-ten.vercel.app)
-- [ ] D.5 Verify live logins
+- [x] D.5 Verify live logins
+- Live Frontend: https://hms-frontend-ashen-ten.vercel.app
+- Live Backend: https://hms-backend-jade-nu.vercel.app
+- How to access: Open https://hms-frontend-ashen-ten.vercel.app and sign in with your seeded admin account or any demo role account (receptionist, doctor, patient).
 
 ## 7. HOW TO RUN
 ```powershell
@@ -169,3 +172,4 @@ Health check: http://localhost:PORT/api/health
 - Step D.2 completed: prepared backend and frontend for separate Vercel deployments (`backend/api/index.js` serverless handler, global cached Mongoose connection in `backend/config/db.js` with `bufferCommands: false` and `serverSelectionTimeoutMS: 5000`, `backend/vercel.json` rewrite & `maxDuration: 30`, `FRONTEND_URL` + `http://localhost:5173` CORS in `backend/app.js`, `VITE_API_URL || '/api'` in `frontend/src/api/client.js`, `frontend/vercel.json` SPA rewrite, and `.env.example` updates); verified `node -c`, `npm run build`, and local `GET /api/health` 200.
 - Step D.3 completed: verified live Vercel backend (`https://hms-backend-jade-nu.vercel.app`) against MongoDB Atlas (`GET /api/health` 200 connected, `POST /api/auth/login` 200, and authenticated `GET /api/departments` 200 returning 9 departments).
 - Step D.4 completed: created and deployed `hms-frontend` on Vercel (`https://hms-frontend-ashen-ten.vercel.app`) linked to `ZainMal3125/HMS-Mongo` (`main`, `frontend/`, Vite) with `VITE_API_URL=https://hms-backend-jade-nu.vercel.app/api`, updated backend `FRONTEND_URL` and redeployed `hms-backend`, and verified live `GET /`, `GET /admin/dashboard` SPA rewrite, `OPTIONS` CORS preflight, and `POST /api/auth/login` 200 responses.
+- Step D.5 completed: verified production Vercel env vars (`FRONTEND_URL`, `VITE_API_URL`), live frontend HTML & SPA routing, built JS bundle backend URL, CORS preflight `Access-Control-Allow-Origin`, live logins across all 4 roles (`admin`, `receptionist`, `doctor`, `patient`) with 200 role-authorized GET checks and 403 RBAC check.
