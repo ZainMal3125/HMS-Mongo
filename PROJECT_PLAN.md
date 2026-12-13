@@ -114,7 +114,7 @@ Frontend must only use existing backend endpoints; no backend changes
   - [x] 6.6b Patient Invoices (`/patient/invoices`), My Medical Records (`/patient/records`), and chronological history timeline modal
 
 ### Phase 7 - Docs & Report
-- [ ] 7.1 Schema/ERD diagram in docs/
+- [x] 7.1 Schema/ERD diagram in docs/
 - [ ] 7.2 Index performance results (explain before/after)
 - [ ] 7.3 Aggregation and transaction write-up
 - [ ] 7.4 Replica set / sharding / CAP discussion
@@ -173,3 +173,4 @@ Health check: http://localhost:PORT/api/health
 - Step D.3 completed: verified live Vercel backend (`https://hms-backend-jade-nu.vercel.app`) against MongoDB Atlas (`GET /api/health` 200 connected, `POST /api/auth/login` 200, and authenticated `GET /api/departments` 200 returning 9 departments).
 - Step D.4 completed: created and deployed `hms-frontend` on Vercel (`https://hms-frontend-ashen-ten.vercel.app`) linked to `ZainMal3125/HMS-Mongo` (`main`, `frontend/`, Vite) with `VITE_API_URL=https://hms-backend-jade-nu.vercel.app/api`, updated backend `FRONTEND_URL` and redeployed `hms-backend`, and verified live `GET /`, `GET /admin/dashboard` SPA rewrite, `OPTIONS` CORS preflight, and `POST /api/auth/login` 200 responses.
 - Step D.5 completed: verified production Vercel env vars (`FRONTEND_URL`, `VITE_API_URL`), live frontend HTML & SPA routing, built JS bundle backend URL, CORS preflight `Access-Control-Allow-Origin`, live logins across all 4 roles (`admin`, `receptionist`, `doctor`, `patient`) with 200 role-authorized GET checks and 403 RBAC check.
+- Step 7.1 completed: created `docs/schema-design.md` with Mermaid `erDiagram` across all 8 collections and embedded sub-documents, per-collection field/index tables, ADB embed-vs-reference justifications (including price-snapshot and `$lookup`/relational trade-offs), `$jsonSchema` validation summary, and sanitized sample documents derived from real Mongoose models and `seedData.js`.
