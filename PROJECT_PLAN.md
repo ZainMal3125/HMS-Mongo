@@ -124,7 +124,7 @@ Frontend must only use existing backend endpoints; no backend changes
 - [x] D.1 Push code to GitHub (https://github.com/ZainMal3125/HMS-Mongo)
 - [x] D.2 Backend ready for Vercel serverless
 - [x] D.3 Deploy backend to Vercel (https://hms-backend-jade-nu.vercel.app)
-- [ ] D.4 Deploy frontend to Vercel
+- [x] D.4 Deploy frontend to Vercel (https://hms-frontend-ashen-ten.vercel.app)
 - [ ] D.5 Verify live logins
 
 ## 7. HOW TO RUN
@@ -168,3 +168,4 @@ Health check: http://localhost:PORT/api/health
 - Step D.1 completed: verified root `.gitignore` (ignoring `node_modules/`, `.env`, `.env.*`, `!.env.example`, `dist/`, `.vercel/`, `*.log`, `.DS_Store`), scanned tracked files for secrets, initialized git (`main`), and pushed project to GitHub (`https://github.com/ZainMal3125/HMS-Mongo`). 
 - Step D.2 completed: prepared backend and frontend for separate Vercel deployments (`backend/api/index.js` serverless handler, global cached Mongoose connection in `backend/config/db.js` with `bufferCommands: false` and `serverSelectionTimeoutMS: 5000`, `backend/vercel.json` rewrite & `maxDuration: 30`, `FRONTEND_URL` + `http://localhost:5173` CORS in `backend/app.js`, `VITE_API_URL || '/api'` in `frontend/src/api/client.js`, `frontend/vercel.json` SPA rewrite, and `.env.example` updates); verified `node -c`, `npm run build`, and local `GET /api/health` 200.
 - Step D.3 completed: verified live Vercel backend (`https://hms-backend-jade-nu.vercel.app`) against MongoDB Atlas (`GET /api/health` 200 connected, `POST /api/auth/login` 200, and authenticated `GET /api/departments` 200 returning 9 departments).
+- Step D.4 completed: created and deployed `hms-frontend` on Vercel (`https://hms-frontend-ashen-ten.vercel.app`) linked to `ZainMal3125/HMS-Mongo` (`main`, `frontend/`, Vite) with `VITE_API_URL=https://hms-backend-jade-nu.vercel.app/api`, updated backend `FRONTEND_URL` and redeployed `hms-backend`, and verified live `GET /`, `GET /admin/dashboard` SPA rewrite, `OPTIONS` CORS preflight, and `POST /api/auth/login` 200 responses.
