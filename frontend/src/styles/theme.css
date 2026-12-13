@@ -1,0 +1,63 @@
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Core Brand & Surfaces (Light Clinical Theme) */
+  --color-primary: #086C60;
+  --color-primary-hover: #06554B;
+  --color-primary-soft: #E0F8F0;
+
+  --color-sidebar-bg: #083C38;
+  --color-sidebar-active-bg: #8CE4D0;
+  --color-sidebar-active-text: #083C38;
+  --color-sidebar-text: #D7ECE7;
+  --color-sidebar-muted: #8EB5AD;
+
+  --color-bg-canvas: #F1F6F5;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-muted: #E9F0EE;
+  --color-bg-subtle: #EDF0EF;
+
+  /* Borders */
+  --color-border: #DDE2E0;
+  --color-border-strong: #C5D0CD;
+
+  /* Text */
+  --color-text-primary: #09211C;
+  --color-text-secondary: #415953;
+  --color-text-muted: #676F6C;
+  --color-text-inverse: #FFFFFF;
+
+  /* Status Badges */
+  --status-done-bg: #E0F8F0;
+  --status-done-text: #086858;
+  --status-waiting-bg: #F8F0D0;
+  --status-waiting-text: #8A5A10;
+  --status-booked-bg: #E9F0EE;
+  --status-booked-text: #415953;
+  --status-active-border: #086C60;
+  --status-danger-bg: #FDECEC;
+  --status-danger-text: #902010;
+  --status-alert-dot: #A5291E;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(9, 33, 28, 0.04);
+  --shadow-modal: 0 12px 32px rgba(9, 33, 28, 0.12);
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --sidebar-width: 224px;
+  --topbar-height: 60px;
+}

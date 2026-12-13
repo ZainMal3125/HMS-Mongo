@@ -1,0 +1,177 @@
+/* Doctor clinical records, form rows, and chronological patient history timeline */
+
+.clinical-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.clinical-vitals-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-3);
+}
+
+.clinical-vital-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.clinical-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clinical-row-card {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clinical-rx-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr 1fr 90px auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.clinical-lab-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 120px 120px 1.3fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.clinical-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.clinical-existing-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: #fbfdfd;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Chronological Patient History Timeline */
+.history-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-left: 22px;
+}
+
+.history-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+.history-item {
+  position: relative;
+}
+
+.history-dot {
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-bg-surface);
+  box-shadow: 0 0 0 2px var(--color-primary-soft);
+}
+
+.history-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.history-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid #eef3f1;
+}
+
+.clinical-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+}
+
+.clinical-badge-chip.urgent {
+  background-color: var(--status-waiting-bg);
+  color: var(--status-waiting-text);
+}
+
+.clinical-badge-chip.stat {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.clinical-badge-chip.completed {
+  background-color: var(--status-done-bg);
+  color: var(--status-done-text);
+}
+
+.clinical-badge-chip.cancelled {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+@media (max-width: 900px) {
+  .clinical-vitals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clinical-rx-grid,
+  .clinical-lab-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .clinical-vitals-grid,
+  .clinical-rx-grid,
+  .clinical-lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
